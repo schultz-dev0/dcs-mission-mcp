@@ -1,6 +1,6 @@
 # DCS Mission Builder
 
-Build DCS World missions by telling an AI what you want. Free and open source (GPL-3.0), and it stays that way.
+Build DCS World missions by telling an AI what you want. Free and open source (GPL-3.0), and it stays that way, forever.
 
 You type something like:
 
