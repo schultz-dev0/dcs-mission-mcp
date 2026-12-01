@@ -1,0 +1,23 @@
+[project]
+name = "dcs-mission-mcp"
+version = "0.1.0"
+description = "Free MCP server that lets an AI assistant build and edit DCS World missions"
+readme = "README.md"
+authors = [{ name = "schultz-dev0" }]
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "mcp[cli]>=2.3.0",
+    "pydcs",
+]
+
+[project.scripts]
+dcs-mission-builder = "dcs_mission_mcp.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.10.8,<0.11.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+pydcs = { git = "https://github.com/pydcs/dcs" }

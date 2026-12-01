@@ -1,0 +1,23 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# PyInstaller
+*.spec
+
+# Local agent coordination (see AGENTS.md)
+docs/agents/
+
+# Nothing from Eagle Dynamics goes in this repo: no missions, terrain caches, dumps or DCS files.
+*.miz
+*.height
+*.surface
+*.progress.lua
+*.dmp

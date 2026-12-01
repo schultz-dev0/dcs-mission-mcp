@@ -1,0 +1,25 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - name: Build, save and reload a mission through the tools
+        run: uv run python tests/check.py
+      - name: Terrain helper (Lua) and reader (Python) agree
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -y luajit
+          uv run python tests/terrain_check.py
