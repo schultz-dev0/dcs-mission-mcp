@@ -84,6 +84,43 @@ Eagle Dynamics is ever shipped with this program.
 
 Line of sight counts hills and the Earth's curvature, not buildings or trees.
 
+## In-DCS panel (optional)
+
+Happy with Claude Desktop? Skip this. Nothing here changes how it works, and the panel is off unless you turn it on.
+
+The panel is a window inside DCS: a map of the mission saved last (terrain from your own DCS, flights, SAM sites,
+ships and routes) and a chat box. It works in a mission; the main menu and Mission Editor are not confirmed yet. If
+the AI changes a mission you have open in the Mission Editor, open it again there to see the changes.
+
+1. In the setup window, under **4. In-DCS panel**, press **Turn on / off**.
+2. Restart DCS.
+3. Press **Ctrl+Shift+M** to open or close the panel.
+
+The map follows whatever saves the mission: Claude Desktop, Claude Code or the panel's own chat. Nothing shows until
+you press the hotkey, and the builder quits by itself 15 minutes after you last used the panel.
+
+### Chat inside DCS (optional)
+
+The panel's chat needs its own way to reach the AI. It uses the first one it finds:
+
+**1. Claude Code (recommended).** Included with a Claude Pro or Max plan, so no extra cost.
+
+- Windows: open **PowerShell** (Start menu, type PowerShell) and paste:
+  `irm https://claude.ai/install.ps1 | iex`
+- Linux: in a terminal, run `curl -fsSL https://claude.ai/install.sh | bash`
+
+Then type `claude` in the same window, press Enter, and log in with your Claude account when your browser opens. You
+only do that once. Close the window afterwards; the panel starts Claude Code by itself. In the panel chat, Claude Code
+can only use the mission tools: no other files, no programs.
+
+**2. An Anthropic API key.** Pay as you go, billed by Anthropic to your API account
+([console.anthropic.com](https://console.anthropic.com)). Create a key there, then in the setup window press
+**Paste key…**. It is kept on this computer only, in the builder's settings file. A mission with a dozen changes
+costs roughly a few tens of cents with Opus.
+
+**Which AI model.** The setup window's **AI model** list picks it for both: Opus 5.5 (best, the default), Sonnet 5.5
+(half the price) or Haiku 5.5 (much cheaper, fine for simple missions). A change applies from the next **New chat**.
+
 ## Where missions are saved
 
 In your DCS Missions folder (`Saved Games\DCS\Missions`), so they show up in the Mission Editor's Open dialog. The
@@ -100,6 +137,9 @@ The first time it saves over one of your existing missions, it keeps your origin
 - **Flights have no weapons.** It couldn't find your DCS install. Open the setup window and choose the DCS World
   folder.
 - **"Terrain hasn't been sampled yet"**: fly any mission on that map once with the helper installed.
+- **Ctrl+Shift+M does nothing**: restart DCS after turning the panel on. Still nothing: look in
+  `Saved Games\DCS\Logs\dcs.log` for lines with `DCS-MISSION-BUILDER` and paste them in a GitHub issue.
+- **The panel chat says "Claude Code stopped"**: open a terminal, type `claude` and log in again.
 - Still stuck: open an issue on GitHub and paste what the AI said.
 
 ## For developers
@@ -108,7 +148,8 @@ The first time it saves over one of your existing missions, it keeps your origin
 uv sync
 uv run python tests/check.py          # tools build, save and reload a mission
 uv run python tests/terrain_check.py  # needs luajit: the DCS hook and the Python reader agree
-uv run dcs-mission-builder            # setup window; "serve" runs the MCP server
+uv run python tests/panel_check.py    # in-DCS panel server, chat output, helper install
+uv run dcs-mission-builder            # setup window; "serve" runs the MCP server, "panel" the panel server
 ```
 
 | Where | What |
@@ -117,7 +158,9 @@ uv run dcs-mission-builder            # setup window; "serve" runs the MCP serve
 | `src/dcs_mission_mcp/names.py` | Loose name matching: nicknames, airfields, roles |
 | `src/dcs_mission_mcp/sites.py` | SAM site layouts |
 | `src/dcs_mission_mcp/terrain.py` | Terrain cache reader, line of sight |
-| `src/dcs_mission_mcp/dcs_hook/` | The Lua helper that samples terrain inside DCS |
+| `src/dcs_mission_mcp/dcs_hook/` | The Lua helpers inside DCS: terrain sampling, the optional panel |
+| `src/dcs_mission_mcp/panel.py`, `panel_page/` | The in-DCS panel's local web server and page |
+| `src/dcs_mission_mcp/chat.py` | Panel chat through Claude Code or an API key |
 | `src/dcs_mission_mcp/setup_app.py` | The setup window |
 | `install-linux.sh` | Linux setup and app menu entry |
 
@@ -128,3 +171,7 @@ their AI agents) are in `AGENTS.md`.
 ## License
 
 GPL-3.0-or-later. See `LICENSE`.
+
+## m8ven
+
+[![M8ven Score](https://m8ven.ai/badge/mcp/schultz-dev0-dcs-mission-mcp-twzfxz?v=f141be1534af7e4489aeb5b72aaa3197)](https://m8ven.ai/mcp/schultz-dev0-dcs-mission-mcp-twzfxz?s=readme)
